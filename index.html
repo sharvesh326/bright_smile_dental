@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bright Smile Dental — Modern Dentistry in Tashkent (Demo)</title>
+  <meta name="description" content="Bright Smile Dental is a fictional dental clinic demo in 24 Amir Temur Avenue, Tashkent, Uzbekistan featuring transparent USD prices, Dr. Nitin, and Smile Assistant — an inbuilt EN/RU/UZ booking chatbot." />
+  <meta name="theme-color" content="#0D414F" />
+
+  <!-- Editorial serif + geometric sans with full Latin, Latin-ext & Cyrillic support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+</head>
+<body>
+  <!-- Skip link for keyboard accessibility -->
+  <a class="skip-link" href="#main-content" data-i18n="a11y.skipToMain">Skip to main content</a>
+
+  <!-- =====================================================================
+       0. TOP CLINIC HEADLINE NEWS & SEASONAL OFFERS BAR
+       ===================================================================== -->
+  <div class="news-bar" id="news-bar" role="region" aria-label="Clinic news and seasonal offers">
+    <div class="container news-bar-inner">
+      <button type="button" class="news-nav-btn" id="news-prev-btn" aria-label="Previous announcement"></button>
+
+      <div class="news-viewport" aria-live="polite" aria-atomic="true">
+        <div class="news-slide" id="news-slide">
+          <span class="news-badge news-badge-promo" id="news-badge">New Year · 50% Off</span>
+          <span class="news-text" id="news-text">Teeth whitening is 50% off for New Year — now $75 (was $150). Demo offer.</span>
+          <button type="button" class="news-cta" id="news-cta">Book offer →</button>
+        </div>
+      </div>
+
+      <div class="news-controls">
+        <div class="news-dots" id="news-dots" role="group" aria-label="Announcements"></div>
+        <button type="button" class="news-nav-btn" id="news-next-btn" aria-label="Next announcement"></button>
+        <button type="button" class="news-close-btn" id="news-close-btn" aria-label="Dismiss clinic news bar"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       1. STICKY HEADER
+       ===================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="header-brand-link" aria-label="Bright Smile Dental home">
+        <span class="brand-mark" id="header-logo-mark"></span>
+        <span class="brand-text">
+          <span class="brand-name" data-clinic="name">Bright Smile Dental</span>
+          <span class="brand-sub" data-i18n="brandSub">Tashkent · Demo</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+        <a href="#treatments" data-i18n="nav.treatments">Treatments</a>
+        <a href="#dentist" data-i18n="nav.dentist">Dr. Nitin</a>
+        <a href="#why-us" data-i18n="nav.whyUs">Why us</a>
+        <a href="#reviews" data-i18n="nav.reviews">Reviews</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switcher" id="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="ru" aria-pressed="false">RU</button>
+          <button type="button" class="lang-btn" data-lang-btn="uz" aria-pressed="false">UZ</button>
+        </div>
+
+        <a class="header-phone" id="header-phone-link" data-clinic-href="phoneHref" href="tel:+998712000000" aria-label="Call Bright Smile Dental">
+          <span class="header-phone-icon" data-icon="phone"></span>
+          <span data-clinic="phoneDisplay">+998 71 200 00 00</span>
+        </a>
+        <button type="button" class="btn btn-primary btn-sm" data-open-booking data-i18n="nav.bookBtn">
+          Book appointment
+        </button>
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Open navigation menu"
+        >
+          <span data-icon="menu"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile navigation drawer -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+      <nav class="container mobile-nav-links" id="mobile-nav" aria-label="Mobile navigation">
+        <a href="#treatments" data-i18n="nav.treatments">Treatments</a>
+        <a href="#dentist" data-i18n="nav.dentist">Dr. Nitin</a>
+        <a href="#why-us" data-i18n="nav.whyUs">Why us</a>
+        <a href="#reviews" data-i18n="nav.reviews">Reviews</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <div class="mobile-nav-footer">
+          <a class="mobile-nav-phone" data-clinic-href="phoneHref" href="tel:+998712000000">
+            <span data-icon="phone"></span>
+            <span data-clinic="phoneDisplay">+998 71 200 00 00</span>
+          </a>
+          <button type="button" class="btn btn-primary btn-block" data-open-booking data-i18n="nav.bookBtn">
+            Book appointment
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ===================================================================
+         2. HERO SECTION
+         =================================================================== -->
+    <section class="hero" id="top">
+      <div class="hero-bg-accent" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="hero-eyebrow">Tashkent, Uzbekistan · Demo Clinic</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-headline">
+            Thoughtful dental care designed around a calmer visit.
+          </h1>
+
+          <p class="hero-subtitle" id="hero-subheadline">
+            From routine check-ups to Invisalign and urgent care, Bright Smile Dental combines gentle modern dentistry, clear USD fees, and instant booking in English, Russian, and Uzbek.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-open-booking>
+              <span class="btn-icon" data-icon="chat"></span>
+              <span id="hero-primary-cta">Book with our AI assistant</span>
+            </button>
+            <a href="#treatments" class="btn btn-secondary btn-lg" id="hero-secondary-cta">
+              View treatments
+            </a>
+          </div>
+
+          <ul class="trust-list" id="hero-trust-points" aria-label="Clinic highlights"></ul>
+        </div>
+
+        <!-- Custom editorial CSS/SVG hero visual -->
+        <div class="hero-visual" id="hero-visual" aria-label="Illustration of Bright Smile Dental studio and booking assistant">
+          <div class="visual-canvas">
+            <svg class="visual-arcs" viewBox="0 0 460 440" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="mintHalo" cx="50%" cy="46%" r="52%">
+                  <stop offset="0%" stop-color="#D7F2EB"/>
+                  <stop offset="65%" stop-color="#EDF7F5"/>
+                  <stop offset="100%" stop-color="#F6FAF9" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="archStroke" x1="60" y1="60" x2="390" y2="380" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#0D414F" stop-opacity="0.18"/>
+                  <stop offset="1" stop-color="#259688" stop-opacity="0.32"/>
+                </linearGradient>
+                <linearGradient id="sculptGrad" x1="150" y1="80" x2="310" y2="320" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#145C6E"/>
+                  <stop offset="1" stop-color="#09303B"/>
+                </linearGradient>
+              </defs>
+
+              <circle cx="230" cy="218" r="204" fill="url(#mintHalo)"/>
+              <circle cx="230" cy="218" r="168" stroke="url(#archStroke)" stroke-width="1.5" stroke-dasharray="6 8"/>
+              <circle cx="230" cy="218" r="126" fill="#FFFFFF" stroke="#DCEAE6" stroke-width="1.5"/>
+
+              <!-- Sculptural abstract tooth & smile crest -->
+              <path d="M174 176C174 142 199 122 223 122C231 122 238 125 243 128C248 125 255 122 263 122C287 122 312 142 312 176C312 220 294 268 278 308C274 319 264 325 255 320C248 316 245 301 243 279C241 301 238 316 231 320C222 325 212 319 208 308C192 268 174 220 174 176Z" fill="url(#sculptGrad)" transform="translate(-13 -22)"/>
+              <path d="M196 164C196 146 208 136 221 136" stroke="#A8EEE0" stroke-width="4" stroke-linecap="round" opacity="0.65" transform="translate(-13 -22)"/>
+              <path d="M158 294C181 316 205 326 230 326C255 326 279 316 302 294" stroke="#259688" stroke-width="5" stroke-linecap="round"/>
+
+              <!-- Subtle sparkle accents -->
+              <path d="M342 96L346 108L358 112L346 116L342 128L338 116L326 112L338 108L342 96Z" fill="#259688"/>
+              <path d="M108 142L110.8 150L119 152.8L110.8 155.6L108 164L105.2 155.6L97 152.8L105.2 150L108 142Z" fill="#0D414F" opacity="0.45"/>
+              <circle cx="358" cy="248" r="5" fill="#9AE3D5"/>
+              <circle cx="96" cy="264" r="4" fill="#B9EADF"/>
+            </svg>
+
+            <!-- Floating editorial preview card: Opening Hours -->
+            <div class="hero-float-card hero-float-top">
+              <div class="float-icon-wrap" data-icon="clock"></div>
+              <div>
+                <div class="float-label" data-i18n="hero.floatHoursLabel">Evening &amp; Saturday</div>
+                <div class="float-value" data-i18n="hero.floatHoursValue">Open until 8 PM</div>
+              </div>
+            </div>
+
+            <!-- Floating editorial preview card: Live Assistant Preview -->
+            <button type="button" class="hero-float-card hero-float-bottom" data-open-booking>
+              <span class="float-avatar" aria-hidden="true">
+                <span class="float-avatar-dot"></span>
+                SA
+              </span>
+              <span class="float-chat-preview">
+                <span class="float-chat-name" data-i18n="hero.floatChatName">Smile Assistant · Instant</span>
+                <span class="float-chat-msg" data-i18n="hero.floatChatMsg">“Book a check-up or ask prices in 60s →”</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. QUICK INFORMATION CARDS
+         =================================================================== -->
+    <section class="quick-info-section" id="quick-info-section" aria-label="Quick clinic information">
+      <div class="container">
+        <div class="quick-info-grid">
+          <div class="quick-card">
+            <div class="quick-icon" data-icon="clock"></div>
+            <div class="quick-body">
+              <h2 class="quick-title" data-i18n="quickInfo.hoursTitle">Opening hours</h2>
+              <p class="quick-text" id="quick-hours-text">Mon–Fri: 8 AM–8 PM<br />Sat: 9 AM–5 PM · Sun: Closed</p>
+            </div>
+          </div>
+
+          <a href="#contact" class="quick-card quick-card-link">
+            <div class="quick-icon" data-icon="mapPin"></div>
+            <div class="quick-body">
+              <h2 class="quick-title" data-i18n="quickInfo.locationTitle">Location</h2>
+              <p class="quick-text"><span data-clinic="addressLine1">24 Amir Temur Avenue</span><br /><span data-clinic="addressLine2">Tashkent, Uzbekistan</span></p>
+            </div>
+          </a>
+
+          <a data-clinic-href="phoneHref" href="tel:+998712000000" class="quick-card quick-card-link">
+            <div class="quick-icon" data-icon="phone"></div>
+            <div class="quick-body">
+              <h2 class="quick-title" data-i18n="quickInfo.phoneTitle">Call reception</h2>
+              <p class="quick-text"><strong data-clinic="phoneDisplay">+998 71 200 00 00</strong><br /><span data-i18n="quickInfo.phoneSub">Friendly team on hand</span></p>
+            </div>
+          </a>
+
+          <button type="button" class="quick-card quick-card-link quick-card-emergency" id="quick-emergency-btn">
+            <div class="quick-icon quick-icon-urgent" data-icon="emergency"></div>
+            <div class="quick-body">
+              <h2 class="quick-title" data-i18n="quickInfo.emergencyTitle">Urgent dental care</h2>
+              <p class="quick-text"><span class="quick-sub-plain" data-i18n="quickInfo.emergencySub">Same-day guidance for pain</span><br /><span class="quick-urgent-cta" data-i18n="quickInfo.emergencyLink">Get emergency advice →</span></p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. TREATMENTS SECTION
+         =================================================================== -->
+    <section class="section treatments-section" id="treatments">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="treatments.kicker">Treatments &amp; Fees</span>
+          <h2 class="section-title" data-i18n="treatments.title">Clear USD pricing for everyday &amp; specialist care</h2>
+          <p class="section-subtitle" data-i18n="treatments.subtitle">
+            Every visit begins with an honest conversation and an itemised estimate before treatment starts. Select any treatment below to pre-fill your booking.
+          </p>
+        </div>
+
+        <div class="treatments-grid" id="treatments-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4B. MEET YOUR DENTIST SECTION — DR. NITIN
+         =================================================================== -->
+    <section class="section section-tinted dentist-section" id="dentist">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="dentist.kicker">Meet your dentist</span>
+          <h2 class="section-title" id="dentist-heading">Calm, clear care led by Dr. Nitin</h2>
+          <p class="section-subtitle" data-i18n="dentist.subtitle">
+            A welcoming doctor who takes time to listen, explain every option, and make every visit comfortable.
+          </p>
+        </div>
+
+        <article class="dentist-card reveal" id="dentist-card">
+          <div class="dentist-visual">
+            <div class="dentist-monogram-frame" aria-hidden="true">
+              <div class="dentist-ring"></div>
+              <div class="dentist-avatar">
+                <span class="dentist-initials" id="dentist-initials">DN</span>
+              </div>
+              <span class="dentist-sparkle" data-icon="sparkles"></span>
+            </div>
+            <div class="dentist-lang-row">
+              <span class="dentist-lang-label" data-i18n="dentist.languagesLabel">Consultation languages</span>
+              <div class="dentist-lang-pills" id="dentist-lang-pills"></div>
+            </div>
+          </div>
+
+          <div class="dentist-body">
+            <div class="dentist-head">
+              <div>
+                <h3 class="dentist-name" id="dentist-name">Dr. Nitin</h3>
+                <p class="dentist-role" id="dentist-role">Lead Dentist</p>
+              </div>
+              <span class="dentist-demo-tag" data-i18n="dentist.demoTag">Demo profile</span>
+            </div>
+
+            <p class="dentist-desc" id="dentist-description">
+              Dr. Nitin focuses on gentle, pain-free dentistry and clear treatment plans. He explains every option and price before treatment begins, so patients always know what to expect.
+            </p>
+
+            <ul class="dentist-trust-list" id="dentist-trust-list"></ul>
+
+            <div class="dentist-actions">
+              <button type="button" class="btn btn-primary" data-open-booking id="dentist-cta-btn">
+                <span class="btn-icon" data-icon="calendar"></span>
+                <span id="dentist-cta-text">Book with Dr. Nitin</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. WHY CHOOSE US SECTION
+         =================================================================== -->
+    <section class="section why-section" id="why-us">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="whyUs.kicker">Why Choose Us</span>
+          <h2 class="section-title" data-i18n="whyUs.title">A calm standard of modern dentistry in Tashkent</h2>
+          <p class="section-subtitle" data-i18n="whyUs.subtitle">
+            Designed to feel unhurried, reassuring, and effortlessly convenient from your very first message to your visit.
+          </p>
+        </div>
+
+        <div class="why-grid" id="why-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. SIMPLE 3-STEP BOOKING PROCESS
+         =================================================================== -->
+    <section class="section section-tinted steps-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="steps.kicker">Effortless Booking</span>
+          <h2 class="section-title" data-i18n="steps.title">Book your visit in three simple steps</h2>
+          <p class="section-subtitle" data-i18n="steps.subtitle">
+            No long forms or waiting on hold. Smile Assistant guides patients straight to an appointment request in under a minute.
+          </p>
+        </div>
+
+        <div class="steps-grid" id="steps-grid"></div>
+
+        <div class="steps-cta-wrap">
+          <button type="button" class="btn btn-primary btn-lg" data-open-booking>
+            <span class="btn-icon" data-icon="chat"></span>
+            <span data-i18n="steps.cta">Try Smile Assistant now</span>
+          </button>
+          <span class="steps-cta-note" data-i18n="steps.note">Demo flow · Takes about 45 seconds</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. PATIENT REVIEWS SECTION (CLEARLY FICTIONAL DEMO)
+         =================================================================== -->
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="reviews.kicker">Patient Stories</span>
+          <h2 class="section-title" data-i18n="reviews.title">Kind words from our patients</h2>
+          <p class="section-subtitle" id="reviews-subtitle">
+            The reviews below are <span class="demo-inline-tag">fictional demo reviews</span> included to illustrate how patient feedback appears for prospective clients.
+          </p>
+        </div>
+
+        <div class="reviews-grid" id="reviews-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         8. FAQ SECTION
+         =================================================================== -->
+    <section class="section section-tinted faq-section" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <span class="section-kicker" data-i18n="faq.kicker">Common Questions</span>
+          <h2 class="section-title" data-i18n="faq.title">Helpful answers before you visit</h2>
+          <p class="section-subtitle" data-i18n="faq.subtitle">
+            Still wondering about a treatment, timing, or fee? Ask Smile Assistant directly or call our reception team.
+          </p>
+          <div class="faq-intro-card">
+            <h3 data-i18n="faq.cardTitle">Prefer to ask in chat?</h3>
+            <p data-i18n="faq.cardText">Smile Assistant answers prices, hours, location, and emergency questions 24/7 in EN, RU, and UZ.</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="faq-open-chat-btn" data-i18n="faq.cardBtn">
+              Ask Smile Assistant
+            </button>
+          </div>
+        </div>
+
+        <div class="faq-list" id="faq-list" role="region" aria-label="Frequently asked questions"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         9. CONTACT & LOCATION SECTION
+         =================================================================== -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-info">
+            <span class="section-kicker" data-i18n="contact.kicker">Visit Us</span>
+            <h2 class="section-title" data-i18n="contact.title">Find us on Amir Temur Avenue</h2>
+            <p class="contact-lead" data-i18n="contact.lead">
+              Conveniently located in central Tashkent near Amir Temur Square, with welcoming ground-floor access and flexible evening and Saturday hours.
+            </p>
+
+            <div class="contact-details-list">
+              <div class="contact-row">
+                <span class="contact-row-icon" data-icon="mapPin"></span>
+                <div>
+                  <strong data-i18n="contact.addressLabel">Address</strong>
+                  <span data-clinic="fullAddress">24 Amir Temur Avenue, Tashkent, Uzbekistan</span>
+                </div>
+              </div>
+              <div class="contact-row">
+                <span class="contact-row-icon" data-icon="train"></span>
+                <div>
+                  <strong data-i18n="contact.gettingHereLabel">Getting here</strong>
+                  <span data-i18n="contact.gettingHereValue">Amir Temur Square Metro (3 min walk)</span>
+                </div>
+              </div>
+              <div class="contact-row">
+                <span class="contact-row-icon" data-icon="phone"></span>
+                <div>
+                  <strong data-i18n="contact.phoneLabel">Telephone</strong>
+                  <a data-clinic-href="phoneHref" href="tel:+998712000000" data-clinic="phoneDisplay">+998 71 200 00 00</a>
+                </div>
+              </div>
+              <div class="contact-row">
+                <span class="contact-row-icon" data-icon="mail"></span>
+                <div>
+                  <strong data-i18n="contact.emailLabel">Email</strong>
+                  <a data-clinic-href="emailHref" href="mailto:hello@brightsmiledental.example" data-clinic="email">hello@brightsmiledental.example</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="hours-box" id="contact-hours-box"></div>
+
+            <div class="contact-actions">
+              <button type="button" class="btn btn-primary" data-open-booking data-i18n="contact.bookBtn">
+                Book appointment
+              </button>
+              <a class="btn btn-secondary" data-clinic-href="phoneHref" href="tel:+998712000000" data-i18n="contact.callBtn">
+                Call clinic
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-map-wrap">
+            <div class="map-frame" id="tashkent-map-container"></div>
+            <div class="map-caption">
+              <span data-icon="mapPin"></span>
+              <span id="map-caption-text">Stylised demo map · 24 Amir Temur Avenue, Tashkent, Uzbekistan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         9B. PRIVACY NOTICE SECTION
+         =================================================================== -->
+    <section class="section privacy-section" id="privacy">
+      <div class="container">
+        <div class="privacy-card" id="privacy-card">
+          <div class="privacy-card-head">
+            <span class="privacy-icon" data-icon="shield"></span>
+            <div>
+              <span class="section-kicker" data-i18n="privacy.kicker">Privacy Notice</span>
+              <h2 class="privacy-title" data-i18n="privacy.title">How we use your booking details</h2>
+            </div>
+          </div>
+          <div class="privacy-grid">
+            <div>
+              <h3 data-i18n="privacy.col1Title">What we collect &amp; why</h3>
+              <p id="privacy-col1-body">When you submit an appointment request through Smile Assistant, we collect only your <strong>name</strong>, <strong>phone number</strong>, chosen <strong>treatment</strong>, and <strong>preferred date &amp; time</strong> (plus your selected language). These details are used solely to respond to your request.</p>
+            </div>
+            <div>
+              <h3 data-i18n="privacy.col2Title">What not to share online</h3>
+              <p id="privacy-col2-body">For your privacy, please do not enter medical history, symptoms, diagnoses, date of birth, or payment details in this website assistant. We do <strong>not</strong> use advertising trackers on this site.</p>
+            </div>
+            <div>
+              <h3 data-i18n="privacy.col3Title">Clinic controller &amp; retention</h3>
+              <p id="privacy-controller-text">
+                <!-- TODO (Real Clinic): Replace placeholder details in js/config.js -->
+                <span data-i18n="privacy.col3BodyPrefix">Legal entity:</span> <span id="privacy-entity-value">Bright Smile Dental LLC (fictional demo entity)</span> · <span data-i18n="privacy.col3RetentionLabel">Retention:</span> <span id="privacy-retention-value">90 days</span> · <span data-i18n="privacy.col3ContactLabel">Privacy contact:</span> <a href="mailto:privacy@brightsmiledental.example" id="privacy-contact-link">privacy@brightsmiledental.example</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       10. FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div class="brand footer-brand">
+            <span class="brand-mark" id="footer-logo-mark"></span>
+            <span class="brand-text">
+              <span class="brand-name" data-clinic="name">Bright Smile Dental</span>
+              <span class="brand-sub" data-i18n="brandSub">Tashkent · Demo</span>
+            </span>
+          </div>
+          <p class="footer-desc" data-i18n="footer.tagline">
+            Modern, gentle dentistry on Amir Temur Avenue in Tashkent (Demo).
+          </p>
+          <span class="footer-demo-pill" id="footer-demo-badge" data-i18n="demoBadge">Demo website</span>
+        </div>
+
+        <div>
+          <h3 class="footer-heading" data-i18n="footer.exploreHeading">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="#treatments" data-i18n="footer.links.treatments">Treatments &amp; prices</a></li>
+            <li><a href="#dentist" data-i18n="footer.links.dentist">Meet Dr. Nitin</a></li>
+            <li><a href="#why-us" data-i18n="footer.links.whyUs">Why choose us</a></li>
+            <li><a href="#reviews" data-i18n="footer.links.reviews">Demo reviews</a></li>
+            <li><a href="#faq" data-i18n="footer.links.faq">FAQ</a></li>
+            <li><a href="#privacy" data-i18n="footer.links.privacy">Privacy notice</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading" data-i18n="footer.contactHeading">Contact</h3>
+          <ul class="footer-links">
+            <li data-clinic="addressLine1">24 Amir Temur Avenue</li>
+            <li data-clinic="addressLine2">Tashkent, Uzbekistan</li>
+            <li><a data-clinic-href="phoneHref" href="tel:+998712000000" data-clinic="phoneDisplay">+998 71 200 00 00</a></li>
+            <li><a data-clinic-href="emailHref" href="mailto:hello@brightsmiledental.example" data-clinic="email">hello@brightsmiledental.example</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading" data-i18n="footer.hoursHeading">Opening hours</h3>
+          <ul class="footer-links" id="footer-hours-list"></ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-privacy" id="footer-disclaimer">
+          Bright Smile Dental is a fictional Tashkent dental clinic created for demonstration purposes only. Unless live email notifications are configured, requests stay in demo mode and are never sent to a real clinic. Please do not enter real medical details.
+        </p>
+        <p class="footer-copy">
+          © <span id="footer-year">2026</span> <span data-clinic="name">Bright Smile Dental</span> · <strong data-i18n="footer.copyLabel">Demo website</strong>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       INBUILT CHATBOT: "SMILE ASSISTANT"
+       ===================================================================== -->
+  <div class="chat-widget" id="chat-widget">
+    <!-- Gentle delayed prompt bubble -->
+    <div class="chat-prompt-bubble" id="chat-prompt-bubble" role="status" aria-live="polite" hidden>
+      <button type="button" class="chat-prompt-trigger" id="chat-prompt-trigger">
+        <span id="chat-prompt-text">Need help booking? Chat with us 👋</span>
+      </button>
+      <button type="button" class="chat-prompt-close" id="chat-prompt-close" aria-label="Dismiss chat prompt">
+        <span data-icon="close"></span>
+      </button>
+    </div>
+
+    <!-- Chat window -->
+    <section
+      class="chat-window"
+      id="chat-window"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="chat-assistant-name"
+      hidden
+    >
+      <header class="chat-header">
+        <div class="chat-header-profile">
+          <div class="chat-avatar" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8.5 10.2C8.5 7.7 10.3 6 12.2 6c.7 0 1.3.3 1.8.6.5-.3 1.1-.6 1.8-.6 1.9 0 3.7 1.7 3.7 4.2 0 3.1-1.3 6.5-2.3 9.5-.3.9-1 1.3-1.7 1-.5-.2-.8-1.2-1-2.8-.2 1.6-.5 2.6-1 2.8-.7.3-1.4-.1-1.7-1-1-3-2.3-6.4-2.3-9.5Z" stroke="#FFFFFF" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M9.5 22.8c1.4 1.1 2.9 1.6 4.5 1.6s3.1-.5 4.5-1.6" stroke="#A7F0E3" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span class="chat-status-dot"></span>
+          </div>
+          <div>
+            <h2 class="chat-header-title" id="chat-assistant-name">Smile Assistant</h2>
+            <p class="chat-header-sub" id="chat-assistant-sub">Online · EN / RU / UZ assistant</p>
+          </div>
+        </div>
+
+        <div class="chat-header-actions">
+          <button
+            type="button"
+            class="chat-icon-btn"
+            id="chat-restart-btn"
+            aria-label="Restart conversation"
+            title="Restart / Home"
+          >
+            <span data-icon="restart"></span>
+          </button>
+          <button
+            type="button"
+            class="chat-icon-btn"
+            id="chat-close-btn"
+            aria-label="Close Smile Assistant chat"
+            title="Close"
+          >
+            <span data-icon="close"></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="chat-privacy-strip">
+        <span data-icon="shield"></span>
+        <span id="chat-privacy-strip-text">Name &amp; phone used only for booking. Please don’t enter medical details or payment info.</span>
+      </div>
+
+      <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+
+      <form class="chat-composer" id="chat-form" novalidate>
+        <label class="sr-only" for="chat-input" id="chat-input-sr-label">Type a message to Smile Assistant</label>
+        <input
+          type="text"
+          id="chat-input"
+          class="chat-input"
+          placeholder="Ask prices, hours, or book…"
+          autocomplete="off"
+          maxlength="240"
+        />
+        <button type="submit" class="chat-send-btn" id="chat-send-btn" aria-label="Send message">
+          <span data-icon="send"></span>
+        </button>
+      </form>
+      <div class="chat-input-feedback" id="chat-input-feedback" role="alert" aria-live="assertive" hidden></div>
+    </section>
+
+    <!-- Floating launcher button -->
+    <button
+      type="button"
+      class="chat-launcher"
+      id="chat-launcher"
+      aria-expanded="false"
+      aria-controls="chat-window"
+      aria-label="Open Smile Assistant chat"
+    >
+      <span class="chat-launcher-icon chat-launcher-open" data-icon="chat"></span>
+      <span class="chat-launcher-icon chat-launcher-close" data-icon="close"></span>
+      <span class="chat-launcher-label" id="chat-launcher-label">Smile Assistant</span>
+      <span class="chat-launcher-badge" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <!-- Ordered scripts so the site works via both file:// and http:// -->
+  <script src="js/config.js"></script>
+  <script src="js/i18n/en-site.js"></script>
+  <script src="js/i18n/en-chat.js"></script>
+  <script src="js/i18n/ru-site-1.js"></script>
+  <script src="js/i18n/ru-site-2.js"></script>
+  <script src="js/i18n/ru-chat.js"></script>
+  <script src="js/i18n/uz-site.js"></script>
+  <script src="js/i18n/uz-chat.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/chatbot/core.js"></script>
+  <script src="js/chatbot/ui.js"></script>
+  <script src="js/chatbot/flows.js"></script>
+  <script src="js/chatbot/booking.js"></script>
+  <script src="js/chatbot/errors.js"></script>
+  <script src="js/chatbot/router.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/news-bar.js"></script>
+</body>
+</html>

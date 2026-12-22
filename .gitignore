@@ -1,0 +1,10 @@
+# Environment secrets (NEVER commit these)
+.env
+.env.local
+.env.*.local
+
+# Vercel & local tooling
+.vercel
+node_modules
+.DS_Store
+Thumbs.db

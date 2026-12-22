@@ -1,0 +1,221 @@
+/* ==========================================================================
+   TOP CLINIC HEADLINE NEWS & SEASONAL OFFERS BAR
+   Non-sticky editorial announcement strip sitting above the main header.
+   ========================================================================== */
+
+.news-bar {
+  position: relative;
+  z-index: 950;
+  background: linear-gradient(90deg, #072933 0%, #0d414f 52%, #0a3642 100%);
+  color: #f2fbf8;
+  border-bottom: 1px solid rgba(168, 238, 224, 0.22);
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+.news-bar[hidden] {
+  display: none !important;
+}
+
+.news-bar-inner {
+  min-height: 44px;
+  padding: 7px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.news-nav-btn,
+.news-close-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(242, 251, 248, 0.9);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.news-nav-btn:hover,
+.news-close-btn:hover {
+  background: rgba(168, 238, 224, 0.2);
+  border-color: rgba(168, 238, 224, 0.5);
+  color: #ffffff;
+}
+
+.news-nav-btn:focus-visible,
+.news-close-btn:focus-visible,
+.news-cta:focus-visible,
+.news-dot:focus-visible {
+  outline: 2px solid #a8eee0;
+  outline-offset: 2px;
+}
+
+.news-nav-btn svg,
+.news-close-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.news-viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.news-slide {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  transition: opacity 0.26s var(--ease), transform 0.26s var(--ease);
+}
+
+.news-slide.is-transitioning {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.news-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.news-badge-promo {
+  background: #fde68a;
+  color: #451a03;
+  box-shadow: 0 0 0 1px rgba(254, 243, 199, 0.4);
+}
+
+.news-badge-info {
+  background: rgba(168, 238, 224, 0.18);
+  border: 1px solid rgba(168, 238, 224, 0.42);
+  color: #c9f5eb;
+}
+
+.news-badge-hours {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.news-text {
+  color: #f2fbf8;
+  font-weight: 500;
+}
+
+.news-cta {
+  border: 0;
+  background: transparent;
+  padding: 1px 0;
+  color: #a8eee0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: rgba(168, 238, 224, 0.48);
+  text-underline-offset: 3px;
+  transition: color 0.18s var(--ease), text-decoration-color 0.18s var(--ease);
+}
+
+.news-cta:hover {
+  color: #ffffff;
+  text-decoration-color: #ffffff;
+}
+
+.news-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.news-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.news-dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.34);
+  cursor: pointer;
+  transition: width 0.22s var(--ease), background-color 0.22s var(--ease), border-radius 0.22s var(--ease);
+}
+
+.news-dot.is-active {
+  width: 16px;
+  border-radius: var(--radius-pill);
+  background: #a8eee0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news-slide,
+  .news-dot {
+    transition: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .news-bar-inner {
+    padding: 8px 0;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .news-nav-btn {
+    display: none;
+  }
+
+  .news-viewport {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .news-slide {
+    justify-content: flex-start;
+    gap: 4px 8px;
+    font-size: 0.78rem;
+  }
+
+  .news-controls {
+    align-items: center;
+    padding-top: 1px;
+    gap: 6px;
+  }
+
+  .news-close-btn {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 440px) {
+  .news-dots {
+    display: none;
+  }
+}
